@@ -1,0 +1,61 @@
+MultilevelInheritanceDemo.java
+// Constrained code starts here
+import java.util.Scanner;
+// Constrained code ends here
+//write your classes here
+// Base class
+class Person {
+    int id;
+    String name;
+
+    // Constructor
+    Person(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+}
+
+// Derived class from Person
+class Student extends Person {
+    int marks;
+    String status;
+
+    // Constructor
+    Student(int id, String name, int marks) {
+        super(id, name);
+        this.marks = marks;
+
+        if (marks >= 40) {
+            status = "Pass";
+        } else {
+            status = "Fail";
+        }
+    }
+}
+
+// Derived class from Student
+class Result extends Student {
+
+    // Constructor
+    Result(int id, String name, int marks) {
+        super(id, name, marks);
+    }
+
+    // Instance method
+    void displayResult() {
+        System.out.println("Result(" + id + ", " + name + ", " + marks + ", " + status + ")");
+    }
+}
+public class MultilevelInheritanceDemo {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int id = sc.nextInt();
+        String name = sc.next();
+        int marks = sc.nextInt();
+
+        Result r = new Result(id, name, marks);
+        r.displayResult();
+    }
+}

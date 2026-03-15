@@ -1,0 +1,44 @@
+ComparatorExample.java
+import java.util.*;
+class ComparatorDemo implements Comparator<String>{
+    public int compare(String a, String b)    {
+        return a.compareTo(b);
+    }
+}
+public class ComparatorExample{
+    public static void main(String[] args)    {
+        ArrayList<String> names = new ArrayList<>();
+        names.add("Ravi");
+        names.add("Anil");
+        names.add("Kiran");
+        Collections.sort(names, new NameComparator());
+        System.out.println(names);
+    }
+}
+
+
+ComparableExample.java
+import java.util.*;
+class Student implements Comparable<Student>{
+    int id;
+    String name;
+    Student(int id, String name)    {
+        this.id = id;
+        this.name = name;
+    }
+    public int compareTo(Student s)    {
+        return this.id - s.id;
+    }
+}
+public class ComparableExample{
+    public static void main(String[] args)    {
+        ArrayList<Student> list = new ArrayList<>();
+        list.add(new Student(3,"Ravi"));
+        list.add(new Student(1,"Kiran"));
+        list.add(new Student(2,"Anil"));
+        Collections.sort(list);
+        for(Student s : list)
+            System.out.println(s.id + " " + s.name);
+    }
+}
+

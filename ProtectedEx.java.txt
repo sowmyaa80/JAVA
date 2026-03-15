@@ -1,0 +1,10 @@
+ProtectedEx.java
+package pack6;
+public class ProtectedEx {
+    public static void main(String[] args) {
+        ProtectedExample obj = new ProtectedExample();
+        System.out.println("Accessing protected variable: " + obj.x);
+        obj.display();
+    }
+}
+

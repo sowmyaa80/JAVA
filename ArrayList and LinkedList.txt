@@ -1,0 +1,37 @@
+a.	ArrayList and LinkedList
+ArrayListExample.java
+import java.util.ArrayList;
+public class ArrayListExample {
+    public static void main(String[] args) {
+        ArrayList<String> students = new ArrayList<>();
+        students.add("Ravi");
+        students.add("Kiran");
+        students.add("Anil");
+        System.out.println("Students: " + students);
+        System.out.println("First Student: " + students.get(0));
+        students.set(1, "Mahesh");
+        students.remove("Anil");
+        System.out.println("Contains Ravi? " + students.contains("Ravi"));
+       System.out.println("Size: " + students.size());
+        System.out.println("Final List: " + students);
+    }
+}
+
+LinkedListExample.java
+import java.util.LinkedList;
+public class LinkedListExample {
+    public static void main(String[] args) {
+        LinkedList<Integer> numbers = new LinkedList<>();
+        numbers.add(10);
+        numbers.add(20);
+        numbers.add(30);
+        numbers.addFirst(5);
+        numbers.addLast(40);
+        System.out.println("Numbers: " + numbers);
+        numbers.removeFirst();
+        numbers.removeLast();
+        System.out.println("After removal: " + numbers);
+        System.out.println("First Element: " + numbers.getFirst());
+    }
+}
+

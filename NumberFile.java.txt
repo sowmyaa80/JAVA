@@ -1,0 +1,44 @@
+NumberFile.java
+package pack1;
+import java.io.*;
+import java.util.*;
+public class NumberFile {
+    public void separateNumbers() throws IOException {
+        Scanner sc = new Scanner(System.in);
+        FileWriter evenWriter = new FileWriter("Even.txt");
+        FileWriter oddWriter = new FileWriter("Odd.txt");
+
+        System.out.println("Enter how many numbers:");
+        int n = sc.nextInt();
+        System.out.println("Enter numbers:");
+        for(int i = 0; i < n; i++) {
+            int num = sc.nextInt();
+            if(num % 2 == 0) {
+                evenWriter.write(num + "\n");
+            }
+            else {
+                oddWriter.write(num + "\n");
+            }
+        }
+        evenWriter.close();
+        oddWriter.close();
+        System.out.println("Even numbers copied to Even.txt");
+        System.out.println("Odd numbers copied to Odd.txt");
+    }
+}
+
+
+MainClass.java
+package pack2;
+import pack1.NumberFile;
+public class MainClass {
+    public static void main(String[] args) {
+        try {
+            NumberFile obj = new NumberFile();
+            obj.separateNumbers();
+        }
+        catch(Exception e) {
+            System.out.println(e);
+        }
+    }
+}

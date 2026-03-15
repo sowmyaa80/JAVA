@@ -1,0 +1,35 @@
+Armstrong.java
+import java.util.Scanner;
+class Armstrong {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int original = n;
+        int digits = 0;
+        int temp = n;
+        // Count number of digits
+        while (temp > 0) {
+            digits++;
+            temp /= 10;
+        }
+        int sum = 0;
+        temp = n;
+        // Calculate sum of digits raised to power of digits
+        while (temp > 0) {
+            int digit = temp % 10;
+            sum += Math.pow(digit, digits);
+            temp /= 10;
+        }
+        // Check Armstrong condition
+        if (sum == original) {
+            System.out.println("YES");
+        } else {
+            System.out.println("NO");
+        }
+    }
+}
+
+
+
+
+
